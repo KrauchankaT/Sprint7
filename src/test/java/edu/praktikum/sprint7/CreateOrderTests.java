@@ -2,6 +2,12 @@ package edu.praktikum.sprint7;
 
 import edu.praktikum.sprint7.client.OrderClient;
 import edu.praktikum.sprint7.models.Order;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -15,6 +21,9 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Epic("Sprint7. Самокат API")
+@Feature("Заказы")
+@Story("Создание заказа")
 public class CreateOrderTests {
 
     private final OrderClient orderClient = new OrderClient();
@@ -30,6 +39,8 @@ public class CreateOrderTests {
     }
 
     @ParameterizedTest(name = "Создание заказа, цвета: {0}")
+    @Description("Заказ создаётся с любым набором цветов: BLACK, GREY, BLACK+GREY и без указания цвета")
+    @Severity(SeverityLevel.CRITICAL)
     @MethodSource("orderColorVariants")
     public void createOrderTest(List<String> color) {
         Order order = defaultOrder().setColor(color);

@@ -4,9 +4,16 @@ import edu.praktikum.sprint7.client.CourierClient;
 import edu.praktikum.sprint7.client.OrderClient;
 import edu.praktikum.sprint7.models.Courier;
 import edu.praktikum.sprint7.models.Order;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Story;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -18,6 +25,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Epic("Sprint7. Самокат API")
+@Feature("Заказы")
+@Story("Получение списка заказов")
 public class ListOrdersTests {
 
     private final OrderClient orderClient = new OrderClient();
@@ -33,6 +43,9 @@ public class ListOrdersTests {
     }
 
     @Test
+    @DisplayName("Получение списка заказов")
+    @Description("GET /api/v1/orders возвращает 200 и непустой список заказов")
+    @Severity(SeverityLevel.CRITICAL)
     public void listOrdersTest() {
         Response response = orderClient.getOrders();
 
@@ -41,6 +54,9 @@ public class ListOrdersTests {
     }
 
     @Test
+    @DisplayName("Получение списка заказов с limit и page")
+    @Description("GET /api/v1/orders?limit=10&page=0 возвращает 200 и не более 10 заказов")
+    @Severity(SeverityLevel.NORMAL)
     public void listOrdersWithLimitAndPageTest() {
         Response response = orderClient.getOrders(10, 0);
 
@@ -49,6 +65,9 @@ public class ListOrdersTests {
     }
 
     @Test
+    @DisplayName("Получение заказов курьера")
+    @Description("GET /api/v1/orders?courierId={id} возвращает 200 и содержит принятый курьером заказ")
+    @Severity(SeverityLevel.CRITICAL)
     public void listOrdersByCourierTest() {
         int orderId = acceptOrderForNewCourier("1");
 
@@ -59,6 +78,9 @@ public class ListOrdersTests {
     }
 
     @Test
+    @DisplayName("Получение заказов несуществующего курьера")
+    @Description("GET /api/v1/orders с несуществующим courierId возвращает 404 и сообщение о ненайденном курьере")
+    @Severity(SeverityLevel.NORMAL)
     public void listOrdersByNotExistingCourierTest() {
         int notExistingCourierId = Integer.MAX_VALUE;
 
@@ -70,6 +92,9 @@ public class ListOrdersTests {
     }
 
     @Test
+    @DisplayName("Получение заказов курьера по станции метро")
+    @Description("Заказ, принятый курьером, возвращается для станции «1» и не возвращается для станции «2»")
+    @Severity(SeverityLevel.NORMAL)
     public void listOrdersByCourierAndNearestStationTest() {
         int orderId = acceptOrderForNewCourier("1");
 
